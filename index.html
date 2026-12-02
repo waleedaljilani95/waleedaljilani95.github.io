@@ -854,6 +854,29 @@ a.logo:hover .lg-mk{transform:rotate(-8deg) scale(1.08);filter:drop-shadow(0 0 8
 #amb:not(.on) *{animation-play-state:paused!important}
 .lite #amb i,.lite #amb .ray,.lite #amb .pg-glow{animation:none!important}
 
+
+/* your-move banner */
+.ym{padding:clamp(90px,12vw,170px) 0 0}
+.ym-card{position:relative;min-height:clamp(380px,34vw,460px);border-radius:clamp(22px,2.6vw,34px);background:radial-gradient(120% 140% at 85% 30%,#f0353c 0%,#d61f2a 42%,#a5121d 100%);color:#fff;display:flex;align-items:center;isolation:isolate}
+.ym-card:before{content:'';position:absolute;inset:0;border-radius:inherit;overflow:hidden;z-index:-1;background:
+ radial-gradient(circle at var(--rx) 55%,transparent 0 150px,rgba(255,255,255,.09) 151px 152px,transparent 153px 230px,rgba(255,255,255,.07) 231px 232px,transparent 233px 320px,rgba(255,255,255,.05) 321px 322px,transparent 323px),
+ radial-gradient(circle at var(--rx) 60%,rgba(255,255,255,.13),transparent 30%)}
+.ym-card{--rx:82%}
+html[dir=rtl] .ym-card,[dir=rtl] .ym-card{--rx:18%}
+.ym-txt{position:relative;z-index:2;width:min(600px,52%);padding:clamp(34px,4.4vw,64px)}
+.ym-tag{display:flex;align-items:center;gap:14px;font:600 13px HeroSans,beIN,sans-serif;letter-spacing:.28em;color:rgba(255,255,255,.72)}
+.ym-tag:before{content:'';width:34px;height:1.5px;background:currentColor}
+.ym-txt h2{margin:20px 0 0;font:900 clamp(28px,3.3vw,48px)/1.02 HeroSans,beIN,sans-serif;letter-spacing:-.035em;text-transform:uppercase;color:#fff}
+.ym-txt p{margin:clamp(28px,4vw,60px) 0 0;font-size:clamp(14px,1.15vw,17px);line-height:1.75;color:rgba(255,255,255,.86);max-width:560px}
+.ym-txt p a{direction:ltr;unicode-bidi:isolate;display:inline-block;color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35);white-space:nowrap}
+.ym-me{position:absolute;bottom:0;inset-inline-end:clamp(70px,9vw,150px);height:122%;width:auto;z-index:1;pointer-events:none;filter:drop-shadow(0 20px 30px rgba(60,0,0,.3))}
+.ym-go{position:absolute;z-index:3;inset-inline-end:clamp(18px,3vw,50px);bottom:clamp(40px,6vw,64px);width:clamp(104px,9vw,132px);aspect-ratio:1;border-radius:50%;background:#0f0f11;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-decoration:none;font:600 12px/1.45 HeroSans,beIN,sans-serif;letter-spacing:.14em;text-align:center;transition:transform .4s cubic-bezier(.2,.8,.2,1),background .3s}
+.ym-go svg{width:22px;height:22px;color:#f0353c;transition:transform .4s}
+.ym-go:hover{transform:scale(1.08) rotate(-6deg);background:#000}.ym-go:hover svg{transform:translate(3px,-3px)}
+[dir=rtl] .ym-go svg{transform:scaleX(-1)}[dir=rtl] .ym-go:hover svg{transform:scaleX(-1) translate(3px,-3px)}
+@media (max-width:820px){.ym-card{flex-direction:column;align-items:stretch;padding-bottom:0;min-height:0}.ym-txt{width:auto;padding:34px 26px 0}.ym-txt p{margin-top:22px}
+ .ym-me{position:relative;inset:auto;height:auto;width:min(86%,420px);margin:6px auto 0;display:block;-webkit-mask:none;mask:none}
+ .ym-go{bottom:26px;inset-inline-end:auto;inset-inline-start:auto;right:18px;width:96px;font-size:10px}.ym-card{--rx:50%}[dir=rtl] .ym-card{--rx:50%}}
 /* contact cards */
 .cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:980px;margin:34px auto 0;text-align:start}
 .cg{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;column-gap:14px;row-gap:2px;align-items:center;padding:20px 20px 18px;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.035);color:inherit;text-decoration:none;font:inherit;cursor:pointer;transition:border-color .3s,background .3s,transform .3s;min-width:0}
@@ -1038,6 +1061,16 @@ ${idn?`
   <div class="bh"><div><span class="label">SELECTED WORK</span><h2>${u('works')}</h2></div><p>${pad(SEC.length)} ${u('sections')}</p></div>
   <div class="windex">${SEC.map((s,i)=>`<a class="wrow sr" href="#${s.id}" style="--c:${s.color}" data-img="${esc(firstImg(s)||'')}"><span class="wn ltr">${pad(i+1)}</span><span class="wt"><i></i>${T(s.title)}</span><span class="wd">${T(s.focus)}</span><span class="wc">${pad(count(s))}</span><span class="wa">${ARW.ur}</span></a>`).join('')}</div>
 </div>
+
+<section class="ym" id="yourmove"><div class="wrap"><div class="ym-card sr">
+  <div class="ym-txt">
+    <span class="ym-tag ltr">YOUR MOVE</span>
+    <h2>${T({ar:'وليد الجيلاني &nbsp;|<br>مصمم جرافيك وموشن أول',en:'Waleed Aljilani &nbsp;|<br>Senior Graphic & Motion Designer'})}</h2>
+    <p>${T({ar:'مصمم هويات بصرية وموشن وفيديو بالذكاء الاصطناعي من عمّان، الأردن، أساعد العلامات التجارية تكبر في الأردن والخليج والعالم. ابدأ مشروعك معي:',en:'Brand identity, motion and AI video designer based in Amman, Jordan, helping brands grow across Jordan, the GCC and worldwide. Start a project:'})} <a class="ltr" href="tel:${esc(S.phone)}">${esc((S.phone||'').replace(/^\+(\d{3})(\d{3})(\d{3})(\d{3})$/,'+$1 $2 $3 $4'))}</a> · <a class="ltr" href="mailto:${esc(S.email)}">${esc(S.email)}</a></p>
+  </div>
+  <img class="ym-me" src="assets/me-cutout.webp" alt="${esc(T(S.name))}" loading="lazy">
+  <a class="ym-go" href="https://wa.me/${esc((S.phone||'').replace(/\D/g,''))}" target="_blank" rel="noopener"><span class="ltr">START A<br>PROJECT</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+</div></div></section>
 
 <div class="contact" id="contact"><div class="wrap">
   <span class="label">CONTACT</span>
