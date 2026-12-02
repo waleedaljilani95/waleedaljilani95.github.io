@@ -856,20 +856,20 @@ a.logo:hover .lg-mk{transform:rotate(-8deg) scale(1.08);filter:drop-shadow(0 0 8
 
 
 /* your-move banner */
-.ym{padding:clamp(90px,12vw,170px) 0 0}
+.ym{max-width:980px;margin:clamp(90px,10vw,150px) auto clamp(20px,3vw,40px);text-align:start}
 .ym-card{position:relative;min-height:clamp(380px,34vw,460px);border-radius:clamp(22px,2.6vw,34px);background:radial-gradient(120% 140% at 85% 30%,#f0353c 0%,#d61f2a 42%,#a5121d 100%);color:#fff;display:flex;align-items:center;isolation:isolate}
 .ym-card:before{content:'';position:absolute;inset:0;border-radius:inherit;overflow:hidden;z-index:-1;background:
  radial-gradient(circle at var(--rx) 55%,transparent 0 150px,rgba(255,255,255,.09) 151px 152px,transparent 153px 230px,rgba(255,255,255,.07) 231px 232px,transparent 233px 320px,rgba(255,255,255,.05) 321px 322px,transparent 323px),
  radial-gradient(circle at var(--rx) 60%,rgba(255,255,255,.13),transparent 30%)}
 .ym-card{--rx:82%}
 html[dir=rtl] .ym-card,[dir=rtl] .ym-card{--rx:18%}
-.ym-txt{position:relative;z-index:2;width:min(600px,52%);padding:clamp(34px,4.4vw,64px)}
+.ym-txt{position:relative;z-index:2;width:min(560px,56%);padding:clamp(34px,4.4vw,64px)}
 .ym-tag{display:flex;align-items:center;gap:14px;font:600 13px HeroSans,beIN,sans-serif;letter-spacing:.28em;color:rgba(255,255,255,.72)}
 .ym-tag:before{content:'';width:34px;height:1.5px;background:currentColor}
-.ym-txt h2{margin:20px 0 0;font:900 clamp(28px,3.3vw,48px)/1.02 HeroSans,beIN,sans-serif;letter-spacing:-.035em;text-transform:uppercase;color:#fff}
+.ym-txt h2{margin:20px 0 0;font:900 clamp(26px,3vw,42px)/1.02 HeroSans,beIN,sans-serif;letter-spacing:-.035em;text-transform:uppercase;color:#fff}
 .ym-txt p{margin:clamp(28px,4vw,60px) 0 0;font-size:clamp(14px,1.15vw,17px);line-height:1.75;color:rgba(255,255,255,.86);max-width:560px}
 .ym-txt p a{direction:ltr;unicode-bidi:isolate;display:inline-block;color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35);white-space:nowrap}
-.ym-me{position:absolute;bottom:0;inset-inline-end:clamp(70px,9vw,150px);height:122%;width:auto;z-index:1;pointer-events:none;filter:drop-shadow(0 20px 30px rgba(60,0,0,.3))}
+.ym-me{position:absolute;bottom:0;inset-inline-end:clamp(60px,7vw,120px);height:118%;width:auto;z-index:1;pointer-events:none;filter:drop-shadow(0 20px 30px rgba(60,0,0,.3))}
 .ym-go{position:absolute;z-index:3;inset-inline-end:clamp(18px,3vw,50px);bottom:clamp(40px,6vw,64px);width:clamp(104px,9vw,132px);aspect-ratio:1;border-radius:50%;background:#0f0f11;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-decoration:none;font:600 12px/1.45 HeroSans,beIN,sans-serif;letter-spacing:.14em;text-align:center;transition:transform .4s cubic-bezier(.2,.8,.2,1),background .3s}
 .ym-go svg{width:22px;height:22px;color:#f0353c;transition:transform .4s}
 .ym-go:hover{transform:scale(1.08) rotate(-6deg);background:#000}.ym-go:hover svg{transform:translate(3px,-3px)}
@@ -1062,7 +1062,11 @@ ${idn?`
   <div class="windex">${SEC.map((s,i)=>`<a class="wrow sr" href="#${s.id}" style="--c:${s.color}" data-img="${esc(firstImg(s)||'')}"><span class="wn ltr">${pad(i+1)}</span><span class="wt"><i></i>${T(s.title)}</span><span class="wd">${T(s.focus)}</span><span class="wc">${pad(count(s))}</span><span class="wa">${ARW.ur}</span></a>`).join('')}</div>
 </div>
 
-<section class="ym" id="yourmove"><div class="wrap"><div class="ym-card sr">
+<div class="contact" id="contact"><div class="wrap">
+  <span class="label">CONTACT</span>
+  <h2 id="bigClose">${u('lets')}<em>${u('together')}</em></h2>
+  ${S.hero.scriptImg?`<img class="close-sign" id="closeSign" src="${esc(S.hero.scriptImg)}" alt="">`:''}
+  <div class="ym" id="yourmove"><div class="ym-card sr">
   <div class="ym-txt">
     <span class="ym-tag ltr">YOUR MOVE</span>
     <h2>${T({ar:'وليد الجيلاني &nbsp;|<br>مصمم جرافيك وموشن أول',en:'Waleed Aljilani &nbsp;|<br>Senior Graphic & Motion Designer'})}</h2>
@@ -1070,12 +1074,7 @@ ${idn?`
   </div>
   <img class="ym-me" src="assets/me-cutout.webp" alt="${esc(T(S.name))}" loading="lazy">
   <a class="ym-go" href="https://wa.me/${esc((S.phone||'').replace(/\D/g,''))}" target="_blank" rel="noopener"><span class="ltr">START A<br>PROJECT</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-</div></div></section>
-
-<div class="contact" id="contact"><div class="wrap">
-  <span class="label">CONTACT</span>
-  <h2 id="bigClose">${u('lets')}<em>${u('together')}</em></h2>
-  ${S.hero.scriptImg?`<img class="close-sign" id="closeSign" src="${esc(S.hero.scriptImg)}" alt="">`:''}
+</div></div>
   <div class="cgrid sr">${(()=>{const I={
     mail:'<path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/>',
     wa:'<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c0 3.6 2.9 6.5 6.5 6.5l1-1.6-2-1-1 .9a4.5 4.5 0 0 1-2.3-2.3l.9-1-1-2z"/>',
