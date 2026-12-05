@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><body>relay<script>
+const src=new URLSearchParams(location.search).get('f')||'aqua.mp4';
+fetch(src).then(r=>r.arrayBuffer()).then(b=>{
+  const send=()=>{if(window.opener){window.opener.postMessage({__vid:b,name:src},'*');document.body.textContent='sent '+b.byteLength}};
+  send();window.addEventListener('message',e=>{if(e.data==='again')send()});
+});
+</script>
