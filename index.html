@@ -1131,7 +1131,7 @@ drawing(s){return `<div class="sub-h"><div><span class="label">GALLERY</span><h2
   <div class="sub-h"><div><span class="label">FROM SKETCH TO FINAL</span><h2>${u('s2f')}</h2></div><p>${u('s2fp')}</p></div>
   <div class="steps">${s.process.map((p,i)=>`<div><span class="n">${pad(i+1)}</span><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join('')}</div>
   <div class="proc">${s.process.map((p,i)=>ph(p[2],p[0],lbA('pr',i,p[2]))).join('')}</div>`},
-motion(s){const V=s.videos,rep=V.length<6?[...V,...V]:V;
+motion(s){const V=s.videos,rep=V.length<8?[...V,...V]:V;
   const card=(v,i)=>`<div class="mb-card ${v.format==='9:16'?'tall':'wide'}" data-k="${i%V.length}" ${lbA('mo',i%V.length,v.src)}><video src="${esc(v.src)}" poster="${esc(v.poster||'')}" muted loop playsinline preload="none"></video>
       <span class="mb-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="mb-tag"><b>${esc(T(v.title))}</b><span class="ltr">${esc(v.length||'')}</span></span></div>`;
   const code=(v,i)=>`<div class="mb-code ${v.format==='9:16'?'tall':'wide'}" data-k="${i%V.length}" dir="${document.documentElement.dir}"><pre class="mb-main">${esc(T(v.breakdown)||'')}</pre></div>`;
